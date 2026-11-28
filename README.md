@@ -35,8 +35,28 @@ then proves the result with NumPy.
 ## Run
 ```bash
 pip install -r requirements.txt
-python example_5_workers.py
+python example_5_workers.py     # small example (5 workers)
+python mincer_526_workers.py    # full analysis (526 workers)
 ```
+
+## Full Analysis: 526 Workers (`mincer_526_workers.py`)
+- **Data:** `data/wage1.csv`, 526 workers
+- **Split:** 80% train (420), 20% test (106), plus 5-fold cross-validation
+- **Models:** (1) education only, (2) + experience, (3) + experience² (Mincer)
+
+![Mincer results](mincer_results.png)
+
+| Model | R² train | R² test | RMSE test | MAE test | CV R² (5-fold) |
+|---|---|---|---|---|---|
+| 1. Education | 0.150 | 0.309 | 0.458 | 0.374 | 0.157 |
+| 2. + Experience | 0.224 | 0.335 | 0.450 | 0.363 | 0.226 |
+| 3. + Experience² | **0.268** | **0.411** | **0.423** | **0.343** | **0.278** |
+
+**Best model (Model 3):** `ln(wage) = 0.129 + 0.0897·educ + 0.0396·exper − 0.0007·exper²`
+- Each extra year of education → wage about **+9%**
+- Wage is highest at about **30 years** of experience
+- Test R² is not lower than train R² → **no overfitting**. One split can be lucky,
+  so the **5-fold CV R² (0.278)** is the more reliable number.
 
 ## What This Example Proves (and What It Doesn't)
 - ✅ It proves the **method**: the hand calculation gives the same result as NumPy.
@@ -65,4 +85,4 @@ One replication supports a study, but it does not prove it 100%.
 
 ## References
 - Mincer, J. (1974). *Schooling, Experience, and Earnings*. New York: National Bureau of Economic Research.
-- Wooldridge, J. M. *Introductory Econometrics: A Modern Approach*. Dataset: wage1.س
+- Wooldridge, J. M. *Introductory Econometrics: A Modern Approach*. Dataset: wage1.

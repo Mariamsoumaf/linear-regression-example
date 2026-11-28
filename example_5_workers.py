@@ -17,8 +17,7 @@ n = len(x)
 print("Step 0: Data")
 print(" Person | Education (x) | Wage $ | ln(wage) (y)")
 for i in range(n):
-    print(
-        f"   {i+1}    |      {x[i]:2d}       | {wage[i]:5.2f}  |    {y[i]:.2f}")
+    print(f"   {i+1}    |      {x[i]:2d}       | {wage[i]:5.2f}  |    {y[i]:.2f}")
 
 # ---------------- Step 1: The means ----------------
 x_mean = x.mean()
@@ -33,19 +32,16 @@ dx2 = dx ** 2
 print("\nStep 2: Calculation table")
 print(" x - x_mean | y - y_mean | (x-x_mean)(y-y_mean) | (x-x_mean)^2")
 for i in range(n):
-    print(
-        f"    {dx[i]:5.1f}   |   {dy[i]:6.2f}   |        {dxdy[i]:6.3f}        |     {dx2[i]:5.1f}")
+    print(f"    {dx[i]:5.1f}   |   {dy[i]:6.2f}   |        {dxdy[i]:6.3f}        |     {dx2[i]:5.1f}")
 print(f" Sums: Sxy = {dxdy.sum():.3f}, Sxx = {dx2.sum():.1f}")
 
 # ---------------- Step 3: Slope b ----------------
 b = dxdy.sum() / dx2.sum()
-print(
-    f"\nStep 3: Slope b = Sxy / Sxx = {dxdy.sum():.2f} / {dx2.sum():.0f} = {b:.4f}")
+print(f"\nStep 3: Slope b = Sxy / Sxx = {dxdy.sum():.2f} / {dx2.sum():.0f} = {b:.4f}")
 
 # ---------------- Step 4: Intercept a ----------------
 a = y_mean - b * x_mean
-print(
-    f"Step 4: Intercept a = y_mean - b * x_mean = {y_mean:.2f} - {b:.4f}*{x_mean:.0f} = {a:.2f}")
+print(f"Step 4: Intercept a = y_mean - b * x_mean = {y_mean:.2f} - {b:.4f}*{x_mean:.0f} = {a:.2f}")
 print(f"\nEquation: ln(wage) = {a:.2f} + {b:.4f} * education")
 
 # ---------------- Step 5: Predictions and errors ----------------
@@ -94,4 +90,3 @@ plt.grid(alpha=0.3)
 plt.tight_layout()
 plt.savefig("regression_plot.png", dpi=150)
 print("\nPlot saved: regression_plot.png")
-plt.show()
