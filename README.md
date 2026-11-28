@@ -65,4 +65,4 @@ One replication supports a study, but it does not prove it 100%.
 
 ## References
 - Mincer, J. (1974). *Schooling, Experience, and Earnings*. New York: National Bureau of Economic Research.
-- Wooldridge, J. M. *Introductory Econometrics: A Modern Approach*. Dataset: wage1.س
+- Wooldridge, J. M. *Introductory Econometrics: A Modern Approach*. Dataset: wage1
