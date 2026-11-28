@@ -1,4 +1,4 @@
-# Linear Regression by Hand: 5 Workers Example
+# Linear Regression : 5 Workers Example
 
 A small example that solves **Simple Linear Regression** step by step (Least Squares),
 then proves the result with NumPy.
